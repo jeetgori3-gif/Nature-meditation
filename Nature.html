@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nature Meditation Guide</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body { font-family: 'Lora', serif; }
+    .heading-serif { font-family: 'Playfair Display', serif; }
+    
+    .nature-bg {
+      background: linear-gradient(135deg, #2d5f3f 0%, #3d7a50 50%, #1f4030 100%);
+    }
+    
+    .breath-circle {
+      animation: breath-pulse 8s ease-in-out infinite;
+    }
+    
+    @keyframes breath-pulse {
+      0%, 100% { r: 40px; opacity: 0.3; }
+      50% { r: 80px; opacity: 0; }
+    }
+    
+    .breath-inner {
+      animation: breath-expand 8s ease-in-out infinite;
+    }
+    
+    @keyframes breath-expand {
+      0%, 100% { r: 35px; }
+      50% { r: 75px; }
+    }
+    
+    .fade-in {
+      animation: fade-in 1s ease-out;
+    }
+    
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .pulse-text {
+      animation: pulse-text 4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-text {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    
+    .script-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .location-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    
+    .location-input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(168, 221, 59, 0.5);
+      box-shadow: 0 0 20px rgba(168, 221, 59, 0.2);
+      outline: none;
+    }
+    
+    .btn-meditate {
+      background: linear-gradient(135deg, #84cc16 0%, #65a30d 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-meditate:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(132, 204, 22, 0.3);
+    }
+    
+    .btn-meditate:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .script-text {
+      line-height: 1.8;
+      color: #e0e7ff;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full nature-bg text-white overflow-auto">
+  <div class="h-full flex flex-col">
+   <div class="flex-1 flex items-center justify-center p-4 md:p-6 lg:p-8">
+    <div class="max-w-4xl w-full"><!-- Header -->
+     <header class="text-center mb-8 fade-in">
+      <h1 id="app-title" class="heading-serif text-5xl md:text-6xl font-bold mb-3 text-lime-50">Nature Meditation Guide</h1>
+      <p id="subtitle" class="text-lg md:text-xl text-lime-100/70">Find your peaceful place</p>
+     </header><!-- Location Input Section -->
+     <div id="input-section" class="grid md:grid-cols-3 gap-4 mb-8">
+      <div class="md:col-span-2"><label for="location-input" class="block text-sm font-medium text-lime-100 mb-2">Choose Your Location</label> <input id="location-input" type="text" placeholder="e.g., Pine Forest, Beach, Mountain Stream, Meadow..." class="location-input w-full px-4 py-3 rounded-lg text-white placeholder-lime-200/40 outline-none">
+      </div>
+      <div class="flex flex-col justify-end"><button id="meditate-btn" onclick="startMeditation()" class="btn-meditate w-full px-6 py-3 rounded-lg font-semibold text-slate-900 flex items-center justify-center gap-2 hover:shadow-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg><span>Start Meditation</span> </button>
+      </div>
+     </div><!-- Quick Location Buttons -->
+     <div id="quick-buttons" class="mb-8">
+      <p class="text-sm text-lime-100/60 mb-3">Popular locations:</p>
+      <div class="flex flex-wrap gap-2"><button onclick="setLocation('Pine Forest')" class="px-4 py-2 rounded-full bg-lime-900/20 hover:bg-lime-900/40 text-lime-100 text-sm transition-colors">🌲 Pine Forest</button> <button onclick="setLocation('Ocean Beach')" class="px-4 py-2 rounded-full bg-lime-900/20 hover:bg-lime-900/40 text-lime-100 text-sm transition-colors">🌊 Ocean Beach</button> <button onclick="setLocation('Mountain Peak')" class="px-4 py-2 rounded-full bg-lime-900/20 hover:bg-lime-900/40 text-lime-100 text-sm transition-colors">⛰️ Mountain Peak</button> <button onclick="setLocation('Flowing Stream')" class="px-4 py-2 rounded-full bg-lime-900/20 hover:bg-lime-900/40 text-lime-100 text-sm transition-colors">💧 Flowing Stream</button> <button onclick="setLocation('Meadow')" class="px-4 py-2 rounded-full bg-lime-900/20 hover:bg-lime-900/40 text-lime-100 text-sm transition-colors">🌼 Meadow</button> <button onclick="setLocation('Rainforest')" class="px-4 py-2 rounded-full bg-lime-900/20 hover:bg-lime-900/40 text-lime-100 text-sm transition-colors">🌴 Rainforest</button>
+      </div>
+     </div><!-- Meditation View (hidden initially) -->
+     <div id="meditation-view" class="hidden fade-in">
+      <div class="text-center mb-12">
+       <div id="location-emoji" class="text-6xl mb-4"></div>
+       <h2 id="location-name" class="heading-serif text-4xl font-bold text-lime-50 mb-2"></h2>
+       <p id="location-desc" class="text-lime-100/60"></p>
+      </div>
+      <div class="flex justify-center mb-12">
+       <svg width="200" height="200" viewbox="0 0 200 200" class="mx-auto"><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(132, 204, 22, 0.1)" stroke-width="2" /> <circle class="breath-circle" cx="100" cy="100" r="40" fill="none" stroke="#84cc16" stroke-width="2" opacity="0.5" /> <circle class="breath-inner" cx="100" cy="100" r="35" fill="rgba(132, 204, 22, 0.1)" stroke="#84cc16" stroke-width="2" /> <circle cx="100" cy="100" r="8" fill="#84cc16" />
+       </svg>
+      </div>
+      <div class="script-card rounded-2xl p-8 mb-8">
+       <p id="breath-instruction" class="heading-serif text-2xl text-center text-lime-100 mb-6 pulse-text">Breathe in for 4, hold for 4, breathe out for 6</p>
+       <p id="meditation-script" class="script-text text-center mb-6"></p>
+      </div>
+      <div class="text-center mb-8">
+       <p class="text-sm text-lime-100/50 mb-4">Session time: ~1 minute</p><button onclick="exitMeditation()" class="px-8 py-3 rounded-lg bg-lime-900/30 hover:bg-lime-900/50 text-lime-100 font-semibold transition-colors"> End Meditation </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      app_title: 'Nature Meditation Guide',
+      subtitle: 'Find your peaceful place',
+      breath_instruction: 'Breathe in for 4, hold for 4, breathe out for 6',
+      background_color: '#2d5f3f',
+      surface_color: '#3d7a50',
+      text_color: '#e0e7ff',
+      primary_color: '#84cc16',
+      accent_color: '#4ade80'
+    };
+
+    // Meditation scripts for different locations
+    const meditationScripts = {
+      'pine forest': {
+        location: 'Pine Forest',
+        emoji: '🌲',
+        description: 'surrounded by ancient pines',
+        script: `Close your eyes. You're standing in a serene pine forest, surrounded by towering trees. Breathe in the crisp, fresh scent of pine needles. Hold for a moment. As you exhale, feel the cool forest air leave your body. Breathe in deeply—feel the earth beneath your feet, solid and grounding. Hold gently. Release slowly. With each breath, you become more connected to the forest. In, hold, out. The trees stand silently around you, ancient and peaceful. Breathe in peace. Hold it. Let it go. Continue this rhythm. In with calm, hold with presence, out with tension. You are safe here, surrounded by nature's wisdom. Breathe in, hold, breathe out. Slowly return to awareness.`
+      },
+      'ocean beach': {
+        location: 'Ocean Beach',
+        emoji: '🌊',
+        description: 'listening to waves',
+        script: `Close your eyes. You're on a peaceful beach, waves gently rolling before you. Breathe in the salt air. Hold for a moment. As you exhale, release any tension. With each breath, imagine the rhythm of the waves. In through your nose, hold the ocean breeze within you, and out through your mouth. Feel the sand beneath your feet, warm and grounding. Breathe in the vastness of the sea. Hold. Let go. The waves flow in and out, just like your breath. In with peace, hold with stillness, out with all worries. You are one with the ocean's rhythm. Continue breathing deeply. In, hold, out. Feel the water's energy. In, hold, out. With each breath, you drift deeper into calm. In, hold, out. Slowly return to awareness.`
+      },
+      'mountain peak': {
+        location: 'Mountain Peak',
+        emoji: '⛰️',
+        description: 'above the clouds',
+        script: `Close your eyes. You stand at the peak of a great mountain, above the clouds. The air is thin and pure. Breathe in this rarified atmosphere. Hold for a moment. Exhale slowly. From this height, all worries seem small. Breathe in the vastness around you. Hold. Let go. With each breath, feel yourself becoming lighter, more peaceful. In with strength, hold with stability, out with doubt. The mountain beneath you is ancient and strong. Breathe in its power. Hold. Release. Look out over the endless view. In, hold, out. Feel your connection to all things. In, hold, out. The peace of the peaks fills your being. In, hold, out. Slowly descend to awareness.`
+      },
+      'flowing stream': {
+        location: 'Flowing Stream',
+        emoji: '💧',
+        description: 'by clear water',
+        script: `Close your eyes. You sit beside a flowing stream, crystal-clear water cascading gently. Breathe in the cool, fresh air. Hold for a moment. As you exhale, let all tension flow away like the stream. Listen to the gentle babbling. Breathe in the sound of peace. Hold. Let go. The water flows endlessly, never resisting. Breathe in this wisdom. Hold. Release. With each breath, your worries drift downstream. In with clarity, hold with flow, out with resistance. The stream continues its eternal journey. In, hold, out. Feel yourself becoming fluid, peaceful. In, hold, out. The water's gentle motion soothes your mind. In, hold, out. Slowly return to this moment.`
+      },
+      'meadow': {
+        location: 'Meadow',
+        emoji: '🌼',
+        description: 'surrounded by flowers',
+        script: `Close your eyes. You're in a vast meadow filled with wildflowers, swaying gently in the breeze. Breathe in the floral scent. Hold for a moment. Exhale slowly. Feel the soft grass beneath you. Breathe in the warmth of the sun. Hold. Let go. All around you, flowers bloom in harmony. Breathe in their beauty. Hold. Release. With each breath, you grow more peaceful. In with fragrance, hold with warmth, out with tension. The meadow is alive yet still. Breathe in this paradox. Hold. Let go. The flowers dance to nature's rhythm. In, hold, out. You move with them. In, hold, out. Feel yourself blooming with peace. In, hold, out. Slowly awaken to this moment.`
+      },
+      'rainforest': {
+        location: 'Rainforest',
+        emoji: '🌴',
+        description: 'in verdant abundance',
+        script: `Close your eyes. You're in a lush rainforest, surrounded by vibrant green life. Breathe in the humid, rich air. Hold for a moment. Exhale deeply. Water drips gently around you. Breathe in the abundance of life. Hold. Let go. The rainforest is full of energy yet deeply peaceful. Breathe in this vital calm. Hold. Release. All around you, life thrives in harmony. Breathe in the rhythm of growth. Hold. Let go. With each breath, you absorb the forest's strength. In with vitality, hold with growth, out with stagnation. The jungle pulses with ancient wisdom. Breathe in it. Hold. Release. In, hold, out. You are part of this living abundance. In, hold, out. Feel yourself renewed. In, hold, out. Gently return to awareness.`
+      }
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          document.getElementById('app-title').textContent = config.app_title || defaultConfig.app_title;
+          document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+          document.getElementById('breath-instruction').textContent = config.breath_instruction || defaultConfig.breath_instruction;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => window.elementSdk.setConfig({ accent_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['app_title', config.app_title || defaultConfig.app_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle],
+          ['breath_instruction', config.breath_instruction || defaultConfig.breath_instruction]
+        ])
+      });
+    }
+
+    function setLocation(location) {
+      document.getElementById('location-input').value = location;
+    }
+
+    function startMeditation() {
+      const locationInput = document.getElementById('location-input').value.trim();
+      if (!locationInput) return;
+
+      // Find matching script (case-insensitive)
+      const scriptKey = Object.keys(meditationScripts).find(key => 
+        key.includes(locationInput.toLowerCase()) || locationInput.toLowerCase().includes(key)
+      ) || Object.keys(meditationScripts)[0];
+
+      const script = meditationScripts[scriptKey];
+      
+      // Hide input section
+      document.getElementById('input-section').classList.add('hidden');
+      document.getElementById('quick-buttons').classList.add('hidden');
+
+      // Show meditation view
+      document.getElementById('meditation-view').classList.remove('hidden');
+      document.getElementById('location-emoji').textContent = script.emoji;
+      document.getElementById('location-name').textContent = script.location;
+      document.getElementById('location-desc').textContent = script.description;
+      document.getElementById('meditation-script').textContent = script.script;
+    }
+
+    function exitMeditation() {
+      // Show input section
+      document.getElementById('input-section').classList.remove('hidden');
+      document.getElementById('quick-buttons').classList.remove('hidden');
+
+      // Hide meditation view
+      document.getElementById('meditation-view').classList.add('hidden');
+      document.getElementById('location-input').value = '';
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d0d1d3e26b01494',t:'MTc3MTU4MTE3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
